@@ -21,6 +21,15 @@ cp .env.example .env   # apni Firebase values bharein
 npm run dev            # http://localhost:5173
 ```
 
+## Deploying to Vercel
+Create two Vercel projects from this repository:
+
+1. **Backend:** Set the Root Directory to `server`. Add `FIREBASE_SERVICE_ACCOUNT` as an environment variable containing the complete service-account JSON, and set `CLIENT_URL` to the deployed frontend URL.
+2. **Frontend:** Set the Root Directory to `client`. Add the Firebase web configuration variables from `client/.env.example`, and set `VITE_API_URL` to the deployed backend URL.
+3. Add the deployed frontend domain to Firebase Authentication's authorized domains.
+
+Do not commit the service-account JSON or paste it into source files. Add it directly to the backend project's Vercel environment variables.
+
 ## 4. Admin banana
 1. Website par normal signup karein
 2. `cd server && node makeAdmin.js apna@email.com`
